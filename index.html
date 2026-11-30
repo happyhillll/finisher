@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>Finisher — 논문 완독 지원 도구 프로토타입</title>
+<meta name="description" content="요약 대신, 내 말로 설명할 수 있을 때까지 함께 읽는 논문 완독 지원 도구 Finisher의 데스크톱 프로토타입">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232C6A5D'/%3E%3Cpath d='M9 16.5 L14 21.5 L23 11' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>html,body{margin:0;background:#F3F4F1}#boot{font:15px/1.6 'Noto Sans KR',system-ui,sans-serif;color:#556163;padding:48px;text-align:center}</style>
+</head>
+<body>
+<div id="app"><div id="boot">Finisher를 불러오는 중이에요…</div></div>
+<script src="runtime.js"></script>
+<script>
+(function () {
+  var pages = { main: 'Main.dc.html', flow: 'Flow.dc.html', states: 'States.dc.html', copy: 'Copy.dc.html', laws: 'Laws.dc.html', personas: 'Personas.dc.html' };
+  var key = (new URLSearchParams(location.search).get('page') || 'main').toLowerCase();
+  var file = pages[key] || pages.main;
+  if (file !== pages.main) document.title = 'Finisher — ' + key;
+  DC.mount(file, document.getElementById('app')).catch(function (e) {
+    document.getElementById('app').innerHTML = '<div id="boot">화면을 불러오지 못했어요. 새로고침해 볼 수 있어요.</div>';
+    console.error(e);
+  });
+})();
+</script>
+</body>
+</html>

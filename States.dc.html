@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>주요 컴포넌트 상태</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+.cell{background:#fff;border:1px solid #D9DEDA;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.55}
+.rowh{font-weight:700;font-size:16px;line-height:1.4;padding-top:18px}
+.colh{font-weight:700;font-size:13px;color:#1F5348;background:#E4EFEA;border-radius:8px;padding:6px 12px}
+.chip{font-size:13px;font-weight:700;padding:3px 14px;border-radius:16px;border:1px solid #C4CCC7;background:#fff}
+.sm{font-size:12px;color:#556163}
+.box{border:1px solid #C4CCC7;border-radius:10px;padding:10px 12px;min-height:64px}
+.b1{background:#2C6A5D;color:#fff;border-radius:10px;padding:8px 14px;font-weight:700;font-size:13px}
+.b2{background:#fff;border:1px solid #C4CCC7;border-radius:10px;padding:8px 14px;font-size:13px}
+.na{background:transparent;border:1px dashed #9AA6A1;color:#556163;justify-content:center;align-items:center;text-align:center}
+</style>
+</helmet>
+<div style="width: 1440px; height: 1740px; background: #F3F4F1; color: #1E2A2B; font-family: 'Noto Sans KR', system-ui, sans-serif; padding: 64px; display: flex; flex-direction: column; gap: 24px">
+<div><div style="font-size: 28px; font-weight: 700; line-height: 36px">Finisher 주요 컴포넌트 상태</div><div style="font-size: 15px; color: #556163">기본 / 입력 중 / 완료 / 잠금 상태에서 각 컴포넌트가 어떻게 보이는지 모았어요.</div></div>
+<div style="display: grid; grid-template-columns: 150px repeat(4, minmax(0, 1fr)); gap: 16px; align-items: stretch">
+<div></div><div class="colh">기본</div><div class="colh">입력 중</div><div class="colh">완료</div><div class="colh">잠금 · 보류</div>
+
+<div class="rowh">⑦ 드래그로 핵심 문장 형광펜</div>
+<div class="cell"><div style="font-family: 'Noto Serif KR', serif; font-size: 14px; line-height: 1.8">교수자 10명을 대상으로 2025년 2월 반구조화된 개별 심층면담을 실시하였다. 모든 면담은 온라인에서…</div><span class="chip" style="align-self: flex-start; color: #556163; border-style: dashed">핵심 문장이 없어요</span><div class="sm">버튼은 하나뿐이에요. 표시는 드래그로 해요.</div></div>
+<div class="cell"><div style="font-family: 'Noto Serif KR', serif; font-size: 14px; line-height: 1.8"><span style="background: #FBE3A6">교수자 10명을 대상으로 2025년 2월 반구조화된</span>▏ 개별 심층면담을 실시하였다.</div><div class="sm">드래그하는 동안 선택 영역도 같은 노란색으로 보여요.</div></div>
+<div class="cell"><div style="font-family: 'Noto Serif KR', serif; font-size: 14px; line-height: 1.8"><span style="background: #FBE3A6; box-shadow: 0 0 0 2px #FBE3A6; border-radius: 2px">교수자 10명을 대상으로 2025년 2월 반구조화된 개별 심층면담을 실시하였다.</span> 모든 면담은…</div><div style="font-weight: 700; color: #1F5348">✓ 형광펜 1곳을 칠했어요 <span style="font-weight: 400; text-decoration: underline">형광펜 지우기</span></div><div class="sm">겹치는 형광펜은 한 곳으로 합쳐져요.</div></div>
+<div class="cell"><div style="font-weight: 700; color: #556163">✓ 핵심 문장이 없다고 표시했어요 <span style="font-weight: 400; text-decoration: underline; white-space: nowrap">되돌리기</span></div><div class="sm">이것도 완독률에 쌓여요. 이 문단에 드래그하면 다시 형광펜으로 바뀌어요.</div><div style="display: flex; gap: 6px; flex-wrap: wrap"><span class="chip" style="background: #FBE3A6; border-color: #FBE3A6; color: #5E3C08">1 · 핵심 문장</span><span class="chip" style="background: #EEF1EE; border-color: #EEF1EE; color: #556163">2 · 없음</span><span class="chip" style="color: #556163; border-style: dashed">문단 3</span></div></div>
+
+<div class="rowh">⑧ 친구들에게 1분간 설명하기 (팝업)</div>
+<div class="cell"><div style="display: flex; align-items: center; gap: 12px"><div style="position: relative; width: 64px; height: 64px; flex-shrink: 0"><svg aria-hidden="true" width="64" height="64" viewBox="0 0 96 96" style="transform: rotate(-90deg)"><circle cx="48" cy="48" r="42" fill="none" stroke="#E6EAE6" stroke-width="9"></circle><circle cx="48" cy="48" r="42" fill="none" stroke="#2C6A5D" stroke-width="9" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="264"></circle></svg><span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700">0:00</span></div><span class="sm">첫 글자를 치면 시간이 흐르기 시작해요</span></div><div class="box" style="color: #556163; background: #FAFAF7">(빈칸) 근거 하나와 함께 적어 볼 수 있어요</div><div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 13px; text-decoration: underline; color: #1F5348">나중에 남길게요</span><span class="b1">설명 남기기</span></div></div>
+<div class="cell"><div style="display: flex; align-items: center; gap: 12px"><div style="position: relative; width: 64px; height: 64px; flex-shrink: 0"><svg aria-hidden="true" width="64" height="64" viewBox="0 0 96 96" style="transform: rotate(-90deg)"><circle cx="48" cy="48" r="42" fill="none" stroke="#E6EAE6" stroke-width="9"></circle><circle cx="48" cy="48" r="42" fill="none" stroke="#2C6A5D" stroke-width="9" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="185"></circle></svg><span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700">0:18</span></div><span class="sm">1분이 지나도 마저 써 볼 수 있어요</span></div><div class="box" style="border-color: #2C6A5D; background: #FAFAF7">교수자 10명을 목적 표집으로 골랐음. 자료는</div></div>
+<div class="cell"><div style="background: #2C6A5D; color: #fff; border-radius: 10px; padding: 10px 12px; font-weight: 700">처음으로 내 말로 설명을 남겼어요<br><span style="font-weight: 400; font-size: 13px">이 섹션의 다른 독자 설명이 열렸어요</span></div><div class="box" style="border: 2px solid #2C6A5D">교수자 10명을 목적 표집으로 골랐음. 자료는 설문조사로 모았음.</div></div>
+<div class="cell"><div style="display: flex; align-items: center; gap: 12px"><div style="position: relative; width: 64px; height: 64px; flex-shrink: 0"><svg aria-hidden="true" width="64" height="64" viewBox="0 0 96 96" style="transform: rotate(-90deg)"><circle cx="48" cy="48" r="42" fill="none" stroke="#E6EAE6" stroke-width="9"></circle><circle cx="48" cy="48" r="42" fill="none" stroke="#2C6A5D" stroke-width="9" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="264"></circle></svg><span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700">0:00</span></div><span class="sm">1분이 지났어요. 조금 더 이어 가도 괜찮아요</span></div><div class="sm">시간이 지나도 잠기지 않아요. 「나중에 남길게요」를 누르면 쓰던 글은 그대로 남아요.</div></div>
+
+<div class="rowh">⑨ 설명 뒤 두 단계</div>
+<div class="cell"><div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px"><span class="b1" style="text-align: center">1. 다른 독자의 설명</span><span class="b2" style="text-align: center">2. AI 피드백</span></div><div style="font-weight: 700">다른 독자는 이렇게 설명했어요</div><div style="display: flex; gap: 6px"><span class="chip" style="background: #2C6A5D; color: #fff; border-color: #2C6A5D">독자 1</span><span class="chip">독자 2</span><span class="chip">독자 3</span></div><div class="box">여러 단과대학과 수업 방식에서 고르게 모았다는 점이 눈에 들어왔어요.</div><div class="sm" style="text-decoration: underline">내가 쓴 설명 다시 보기</div></div>
+<div class="cell"><div style="font-weight: 700">어떤 점이 다르게 보이나요? <span class="sm" style="font-weight: 400">적지 않고 넘어가도 괜찮아요</span></div><div class="box" style="border-color: #2C6A5D">나는 표집이랑 면담 절차만 적었는데, 독자 3은</div><span class="b1" style="align-self: flex-end">AI 피드백 보기</span></div>
+<div class="cell"><div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px"><span class="b2" style="text-align: center">1. 다른 독자의 설명</span><span class="b1" style="text-align: center">2. AI 피드백</span></div><div style="display: flex; gap: 8px">✓ <span>교수자 10명을 목적 표집으로 골랐음.</span></div><div style="display: flex; gap: 8px; color: #A14A1A">✕ <div>자료는 설문조사로 모았음.<div style="margin-top: 4px; padding-left: 10px; border-left: 2px solid #A14A1A; color: #6B2F0E"><b>다시 볼 곳</b> · Ⅱ. 연구 방법 · 문단 2 <span style="text-decoration: underline; color: #1F5348">그 문단으로 가 볼까요?</span></div></div></div><span class="b1" style="align-self: flex-end">다음 섹션으로 넘어가 볼까요?</span></div>
+<div class="cell" style="background: #F3F4F1; border: 1px dashed #9AA6A1"><div style="font-weight: 700">내 설명을 남기면 다른 독자의 설명을 볼 수 있어요</div><div class="sm">설명을 남기기 전에는 두 단계 모두 잠겨 있어요. 열린 직후 0.35초 동안은 회색 뼈대가 먼저 보여요.</div></div>
+
+<div class="rowh">⑥ 목차 항목</div>
+<div class="cell"><div style="font-weight: 700">Ⅱ. 연구 방법</div><div class="sm">읽기 전 · 문단 0/4 · 설명 전</div></div>
+<div class="cell" style="background: #E4EFEA; border-color: #2C6A5D"><div style="font-weight: 700">Ⅱ. 연구 방법</div><div class="sm">읽는 중 · 문단 2/4 · 설명 전</div><span style="align-self: flex-start; font-size: 11px; font-weight: 700; color: #7A4E0C; background: #F6EAD3; border-radius: 6px; padding: 1px 8px">오늘 읽을 범위</span></div>
+<div class="cell"><div style="font-weight: 700">Ⅱ. 연구 방법</div><div class="sm">읽기 완료 · 문단 4/4 · 설명 남김</div></div>
+<div class="cell"><div style="font-weight: 700">Ⅱ. 연구 방법</div><div class="sm">읽다 멈춤 · 문단 1/4 · 설명 전</div><div class="sm">다른 섹션으로 옮겨 가도 잠기지 않아요.</div></div>
+
+<div class="rowh">⑩ 질문형 성찰 카드</div>
+<div class="cell" style="background: #FFF8EA; border-color: #E3C98F"><div class="sm">다음 섹션 맨 위, 본문을 가리지 않는 자리</div><div style="font-weight: 700; font-size: 15px">지금 읽은 부분이 처음 적은 읽는 이유와 닿아 있나요?</div><div style="background: #fff; border-left: 3px solid #B9791C; padding: 6px 10px; font-size: 13px"><b>처음 적은 읽는 이유</b><br>다음 달 랩 저널클럽에서 이 논문을 발제하기로 함…</div><div style="display: flex; gap: 6px; align-items: center"><span class="b1">답하기</span><span class="b2">나중에</span><span style="font-size: 13px; text-decoration: underline; color: #1F5348">닫기</span></div></div>
+<div class="cell" style="background: #FFF8EA; border-color: #E3C98F"><div style="font-weight: 700; font-size: 15px">지금 읽은 부분이 처음 적은 읽는 이유와 닿아 있나요?</div><div class="box" style="border-color: #2C6A5D">주제분석 절차가 제가 찾던</div><div style="display: flex; gap: 6px"><span class="b1">적어 두기</span><span class="b2">나중에</span></div></div>
+<div class="cell"><div style="background: #1E2A2B; color: #fff; border-radius: 10px; padding: 8px 12px; font-weight: 700; font-size: 13px">읽은 부분을 처음 적은 목적과 이어서 적어 냈어요</div><div class="sm">적어 둔 답은 ⑭ 이어 읽기의 되돌아보기에 다시 보여요.</div></div>
+<div class="cell"><span style="font-size: 13px; text-decoration: underline; color: #1F5348">나중에 답하기로 한 질문 1개 열어 보기</span><div class="sm">'나중에'를 누르면 목차 아래에 모아 두어요.</div></div>
+
+<div class="rowh">⑥ 읽는 방법 · ⑫ 정리하기</div>
+<div class="cell"><div style="font-weight: 700">Finisher에서는 이렇게 읽어요</div><div style="display: flex; flex-direction: column; gap: 6px"><div class="box" style="min-height: 0; border: 2px solid #B9791C; background: #FFF8EA"><b>훑어보기</b> · 약 10분</div><div class="box" style="min-height: 0"><b>섹션마다 꼼꼼히 읽기</b></div><div class="box" style="min-height: 0"><b>다 읽은 뒤 정리하기</b></div></div><div class="sm">처음 읽기 화면에 들어오면 펼쳐져 있어요. 지금 단계는 테두리 색으로만 보여요.</div></div>
+<div class="cell"><div style="font-weight: 700">훑어보기 화면</div><div style="font-size: 13px; font-weight: 700">Ⅱ. 연구 방법</div><div style="font-size: 13px; padding-left: 8px; border-left: 3px solid #C4CCC7">1. 연구 참여자</div><div style="filter: blur(3px); font-size: 12px; color: #556163">본 연구는 대학 교수자가 생성형 AI를 대학교육에 활용함에 있어</div><div class="sm">제목, 초록, 소제목, 그림만 또렷해요.</div></div>
+<div class="cell" style="background: #F3F4F1; border: 1px dashed #9AA6A1"><div style="font-weight: 700">논증 지도와 기억으로 다시 짜 보기는 논문을 끝까지 읽은 뒤에 열려요</div><div class="sm">6개 섹션 가운데 2개를 끝까지 읽었어요. 남은 섹션을 마치면 바로 열려요</div></div>
+<div class="cell"><div style="font-weight: 700">논증 지도</div><div style="display: grid; grid-template-columns: 70px 1fr; gap: 6px; font-size: 13px"><b>동기</b><span style="background: #FBE3A6; padding: 0 6px">따라서, 대학에서 생성형 AI를…</span><b>목적</b><span style="background: #FBE3A6; padding: 0 6px">본 연구는 이러한 문제의식에…</span><b>반론</b><span class="sm">골라 볼 수 있어요</span></div></div>
+
+<div class="rowh">⑥ 진행률 바</div>
+<div class="cell"><div style="display: flex; justify-content: space-between" class="sm"><span>전체 완독률</span><span>0%</span></div><div style="height: 8px; background: #E6EAE6; border-radius: 4px"></div><div style="display: flex; justify-content: space-between" class="sm"><span>오늘 목표</span><span>0%</span></div><div style="height: 8px; background: #E6EAE6; border-radius: 4px"></div></div>
+<div class="cell"><div style="display: flex; justify-content: space-between" class="sm"><span>전체 완독률</span><span>21%</span></div><div style="height: 8px; background: #E6EAE6; border-radius: 4px"><div style="width: 21%; height: 8px; background: #2C6A5D; border-radius: 4px"></div></div><div style="display: flex; justify-content: space-between" class="sm"><span>오늘 목표</span><span>50%</span></div><div style="height: 8px; background: #E6EAE6; border-radius: 4px"><div style="width: 50%; height: 8px; background: #B9791C; border-radius: 4px"></div></div></div>
+<div class="cell"><div style="display: flex; justify-content: space-between" class="sm"><span>전체 완독률</span><span>42%</span></div><div style="height: 8px; background: #E6EAE6; border-radius: 4px"><div style="width: 42%; height: 8px; background: #2C6A5D; border-radius: 4px"></div></div><div style="display: flex; justify-content: space-between" class="sm"><span>오늘 목표</span><span>100%</span></div><div style="height: 8px; background: #B9791C; border-radius: 4px"></div></div>
+<div class="cell na">문단 1개(핵심 문장 표시 또는 없음), 섹션 설명 1개마다<br>한 칸씩 차올라요.</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1740}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
