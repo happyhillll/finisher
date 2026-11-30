@@ -10,6 +10,8 @@
 - 적용한 UI/UX 법칙과 설계 근거: https://happyhillll.github.io/finisher/?page=laws
 - 가상 페르소나 사용성 점검: https://happyhillll.github.io/finisher/?page=personas
 
+프로토타입 안에서는 오른쪽 위 물음표(도움말)와 사람 모양(마이페이지) 버튼으로 두 화면을 열 수 있어요.
+
 샘플 논문: 이현웅·정수정·김예성·조영환 (2025). 생성형 AI 활용 대학교육에 대한 교수자의 인식: 활동체제 모형을 중심으로. 교육정보미디어연구, 31(6), 2541-2564.
 
 ## 구조
